@@ -37,7 +37,6 @@ public class User {
     @Size(max = 255)
     @NotNull
     @Column(name = "email", nullable = false)
-    @Email(message = "Email is not valid")
     private String email;
 
 
@@ -114,6 +113,13 @@ public class User {
     public Set<Role> getRoles(){
         return userRoles.stream()
                 .map(UserRole::getRole)
+                .collect(Collectors.toSet());
+    }
+
+    public Set<String> getRolesNames(){
+        return userRoles.stream()
+                .map(UserRole::getRole)
+                .map(Role::getName)
                 .collect(Collectors.toSet());
     }
 
