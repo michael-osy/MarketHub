@@ -4,9 +4,9 @@ import com.markethub.dto.UserRegistrationRequest;
 import com.markethub.dto.UserResponse;
 import com.markethub.entity.Role;
 import com.markethub.entity.User;
+import com.markethub.exception.EmailAlreadyExistsException;
 import com.markethub.repository.RoleRepository;
 import com.markethub.repository.UserRepository;
-import org.springframework.context.MessageSource;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -30,7 +30,7 @@ public class UserService {
     @Transactional
     public UserResponse registerUser(UserRegistrationRequest request) {
         if (userRepository.existsByEmail(request.getEmail())) {
-            throw new IllegalArgumentException("Email is already registered");
+            throw new EmailAlreadyExistsException("Email is already registered");
         }
         User user = new User();
         user.setFirstName(request.getFirstName());
