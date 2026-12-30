@@ -1,6 +1,7 @@
 package com.markethub.repository;
 
 import com.markethub.entity.User;
+import org.jspecify.annotations.NonNull;
 import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 
@@ -15,4 +16,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     boolean existsByEmail(String email);
 
     List<User> findAllByEnabled(boolean enabled);
+
+    @Override
+    @EntityGraph(attributePaths = {"userRoles", "userRoles.role"})
+    Optional<User> findById(@NonNull Long id);
 }

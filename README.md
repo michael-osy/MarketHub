@@ -11,7 +11,7 @@ MarketHub is a portfolio project focused on building a scalable e-commerce appli
 | Technology | Purpose |
 |---|---|
 | Java 25 | Programming language |
-| Spring Boot 4 | Application framework |
+| Spring Boot 4.2.1 | Application framework |
 | Spring MVC | Web layer and REST API |
 | Spring Security | Authentication and authorization |
 | Spring Data JPA | Data access |
@@ -39,32 +39,57 @@ Database
 
 This separation keeps HTTP handling, business logic and data access independent and maintainable.
 
-## Planned Features
+The project also uses DTOs and a dedicated mapping layer to separate API representations from persistence entities.
 
-### Version 0.1 – Foundation
+## Implemented Features
+
+### Foundation and User Management
+
 - [x] Spring Boot project setup
 - [x] Maven configuration
 - [x] PostgreSQL connection
 - [x] Flyway integration
-- [ ] Database schema and initial migrations
-- [ ] User registration and authentication
-- [ ] Role-based authorization
+- [x] Initial database schema and migrations
+- [x] User and role entities
+- [x] User registration
+- [x] Password hashing with BCrypt
+- [x] Session-based authentication
+- [x] CSRF protection
+- [x] Role-based authorization
+- [x] Custom UserDetails implementation
+- [x] User DTOs and mapping
+- [x] Centralized exception handling
+- [x] Current user endpoint (`GET /users/me`)
+
+## Planned Features
+
+### Product Management
 - [ ] Product catalog
 - [ ] Product and category management
-- [ ] REST API
+- [ ] Product search, filtering and pagination
+- [ ] Seller-specific product management
 
-### Future Development
-- Shopping cart and order management
-- Simulated payment processing
-- Inventory management
-- Seller profiles and dashboards
-- Multi-vendor marketplace functionality
-- Automated tests and Docker support
-- API documentation
+### Shopping and Orders
+- [ ] Shopping cart
+- [ ] Order management
+- [ ] Order history
+- [ ] Simulated payment processing
+- [ ] Inventory management
+
+### Marketplace Expansion
+- [ ] Seller profiles and dashboards
+- [ ] Multiple seller support
+- [ ] Seller-specific order management
+
+### Professionalization
+- [ ] Automated unit and integration tests
+- [ ] Docker and Docker Compose
+- [ ] API documentation with OpenAPI
+- [ ] Application deployment
 
 ## User Roles
 
-The planned authorization model includes:
+The authorization model includes:
 
 - **BUYER** – Browse products, manage a shopping cart and place orders.
 - **SELLER** – Manage products and orders.
@@ -83,33 +108,33 @@ The planned authorization model includes:
 
 1. Clone the repository:
 
-   ```bash
-   git clone https://github.com/michael-osy/MarketHub.git
-   cd MarketHub
-   ```
+```bash
+git clone https://github.com/michael-osy/MarketHub.git
+cd MarketHub
+```
 
 2. Create a PostgreSQL database named `markethub` and a database user with appropriate permissions.
 
 3. Configure the following environment variables:
 
-   ```text
-   DB_USERNAME=your_database_username
-   DB_PASSWORD=your_database_password
-   ```
+```text
+DB_USERNAME=your_database_username
+DB_PASSWORD=your_database_password
+```
 
 4. Run the application:
 
-   ```bash
-   ./mvnw spring-boot:run
-   ```
+```bash
+./mvnw spring-boot:run
+```
 
-   On Windows:
+On Windows:
 
-   ```powershell
-   .\mvnw.cmd spring-boot:run
-   ```
+```powershell
+.\mvnw.cmd spring-boot:run
+```
 
-**Note:** Database migrations and application features are still under development.
+Flyway automatically applies pending database migrations during application startup.
 
 ## Project Goals
 

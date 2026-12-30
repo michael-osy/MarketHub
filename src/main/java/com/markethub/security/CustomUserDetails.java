@@ -1,44 +1,49 @@
 package com.markethub.security;
 
-import com.markethub.entity.User;
+import org.jspecify.annotations.NonNull;
 import org.jspecify.annotations.Nullable;
 import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.Collection;
-import java.util.HashSet;
 import java.util.Set;
 
 public class CustomUserDetails implements UserDetails {
-    private final User user;
+    private final long userId;
 
-    public CustomUserDetails(User user) {
-        this.user = user;
-    }
+    private final String password;
 
-    public User getUser() {
-        return user;
+    private final String email;
+
+    private final Set<GrantedAuthority> authorities;
+
+    private final boolean enabled;
+
+    public CustomUserDetails(long userId,
+                             String password,
+                             String email,
+                             Set<GrantedAuthority> authorities,
+                             boolean enabled) {
+        this.userId = userId;
+        this.password = password;
+        this.email = email;
+        this.authorities = Set.copyOf(authorities);
+        this.enabled = enabled;
     }
 
     @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        Set<String> rolesNames = user.getRolesNames();
-        Set<GrantedAuthority> authorities = new HashSet<>();
-        for(String rolesName : rolesNames){
-            authorities.add(new SimpleGrantedAuthority("ROLE_"+rolesName));
-        }
+    public @NonNull Collection<? extends GrantedAuthority> getAuthorities() {
         return authorities;
     }
 
     @Override
     public @Nullable String getPassword() {
-        return user.getPassword();
+        return password;
     }
 
     @Override
-    public String getUsername() {
-        return user.getEmail();
+    public @NonNull String getUsername() {
+        return email;
     }
 
     @Override
@@ -58,6 +63,10 @@ public class CustomUserDetails implements UserDetails {
 
     @Override
     public boolean isEnabled() {
-        return user.getEnabled();
+        return enabled;
+    }
+
+    public long getUserId() {
+        return userId;
     }
 }
