@@ -23,9 +23,7 @@ public class UserResponse {
     }
 
 
-    public Long getId() {
-        return id;
-    }
+    public Long getId() {return id;}
 
     public String getFirstName() {
         return firstName;

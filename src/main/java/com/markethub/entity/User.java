@@ -53,6 +53,13 @@ public class User {
             orphanRemoval = true)
     private Set<UserRole> userRoles = new HashSet<>();
 
+    @PrePersist
+    public void setUp(){
+        if(createdAt==null) {
+            createdAt = OffsetDateTime.now();
+        }
+    }
+
     public Long getId() {
         return id;
     }

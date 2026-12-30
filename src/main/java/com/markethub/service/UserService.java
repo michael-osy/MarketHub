@@ -7,9 +7,12 @@ import com.markethub.entity.User;
 import com.markethub.exception.EmailAlreadyExistsException;
 import com.markethub.repository.RoleRepository;
 import com.markethub.repository.UserRepository;
+import com.markethub.security.CustomUserDetails;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+
 
 @Service
 public class UserService {
@@ -47,6 +50,16 @@ public class UserService {
 
         return new UserResponse(
                 user.getId(),
+                user.getFirstName(),
+                user.getLastName(),
+                user.getEmail(),
+                user.getRolesNames());
+    }
+
+    public UserResponse getCurrentUser(Authentication auth) {
+        CustomUserDetails userDetails = (CustomUserDetails) auth.getPrincipal();
+        User user = userDetails.getUser();
+        return new UserResponse(user.getId(),
                 user.getFirstName(),
                 user.getLastName(),
                 user.getEmail(),
