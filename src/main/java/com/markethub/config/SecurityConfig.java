@@ -44,9 +44,17 @@ public class SecurityConfig {
             authz
                     .requestMatchers(HttpMethod.POST, "/users").permitAll()
                     .requestMatchers(HttpMethod.GET, "/users/me").authenticated()
+
                     .requestMatchers(HttpMethod.POST, "/auth/login").permitAll()
                     .requestMatchers(HttpMethod.POST, "/auth/logout").authenticated()
                     .requestMatchers(HttpMethod.GET, "/auth/csrf").permitAll()
+
+                    .requestMatchers(HttpMethod.GET, "/categories").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/categories/{id}").permitAll()
+                    .requestMatchers(HttpMethod.POST, "/categories").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.PUT, "/categories/{id}").hasRole("ADMIN")
+                    .requestMatchers(HttpMethod.DELETE, "/categories/{id}").hasRole("ADMIN")
+
                     .requestMatchers("/admin/**").hasRole("ADMIN")
                     .anyRequest().denyAll();
         });

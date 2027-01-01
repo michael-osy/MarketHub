@@ -1,5 +1,5 @@
 
-### 1. Get CSRF Token
+###  Get CSRF Token
 GET http://localhost:8080/auth/csrf
 Accept: application/json
 
@@ -7,20 +7,7 @@ Accept: application/json
     client.global.set("csrfToken", response.body.token);
 %}
 
-### 2. Register User
-POST http://localhost:8080/users
-Content-Type: application/json
-X-CSRF-TOKEN: {{csrfToken}}
-
-{
-  "firstName": "Max",
-  "lastName": "Mustermann",
-  "email": "max@example.com",
-  "password": "SecurePassword123"
-}
-
-
-### 2. Login
+###  Login
 POST http://localhost:8080/auth/login
 Content-Type: application/json
 X-CSRF-TOKEN: {{csrfToken}}
@@ -31,7 +18,7 @@ X-CSRF-TOKEN: {{csrfToken}}
 }
 
 
-### 3. Get new CSRF Token after Login
+### Get new CSRF Token after Login
 GET http://localhost:8080/auth/csrf
 Accept: application/json
 
@@ -40,16 +27,16 @@ Accept: application/json
 %}
 
 
-### 4. Get Current User
+### Get Current User
 GET http://localhost:8080/users/me
 Accept: application/json
 
 
-### 5. Logout
+### Logout
 POST http://localhost:8080/auth/logout
 X-CSRF-TOKEN: {{csrfToken}}
 
 
-### 6. Try accessing protected endpoint after Logout
+###  Try accessing protected endpoint after Logout
 GET http://localhost:8080/users/me
 Accept: application/json

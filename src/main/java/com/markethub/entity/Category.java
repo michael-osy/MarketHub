@@ -18,13 +18,13 @@ public class Category {
     @Column(name = "name", nullable = false, length = 50)
     private String name;
 
-    @Column(name = "description", length = Integer.MAX_VALUE)
+    @Column(name = "description")
     private String description;
 
     @NotNull
     @ColumnDefault("true")
     @Column(name = "enabled", nullable = false)
-    private boolean enabled;
+    private boolean enabled = true;
 
     public Long getId() {
         return id;
@@ -50,7 +50,7 @@ public class Category {
         this.description = description;
     }
 
-    public boolean getEnabled() {
+    public boolean isEnabled() {
         return enabled;
     }
 

@@ -1,0 +1,123 @@
+
+### Variables
+@baseUrl = http://localhost:8080
+@adminEmail = admin@markethub.com
+@adminPassword = AdminPassword123!
+
+### 1. Get CSRF token
+GET {{baseUrl}}/auth/csrf
+
+> {%
+    client.global.set("csrfToken", response.body.token);
+    client.log("CSRF token saved: " + response.body.token);
+%}
+### 2. Register admin test user (only if not registered yet)
+POST {{baseUrl}}/users
+Content-Type: application/json
+
+{
+  "firstName": "Admin",
+  "lastName": "Test",
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### 3. Login as admin
+# First assign ADMIN role to this user in PostgreSQL.
+# Then execute this request to create a fresh authenticated session.
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "email": "{{adminEmail}}",
+  "password": "{{adminPassword}}"
+}
+
+### 4. Get current authenticated user
+GET {{baseUrl}}/users/me
+
+### 5. Get all active categories
+GET {{baseUrl}}/categories
+
+### 6. Get category by ID
+GET {{baseUrl}}/categories/1
+
+### Refresh CSRF token after login
+GET {{baseUrl}}/auth/csrf
+
+> {%
+    client.global.set("csrfToken", response.body.token);
+    client.log("New CSRF token saved");
+%}
+
+### 7. Create category
+POST {{baseUrl}}/categories
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "name": "Smartphones",
+  "description": "Smartphones and mobile devices"
+}
+
+
+### 8. Create duplicate category (expect 409)
+POST {{baseUrl}}/categories
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "name": "Smartphones",
+  "description": "Duplicate category test"
+}
+### 9. Create category with blank name (expect 400)
+POST {{baseUrl}}/categories
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "name": "   ",
+  "description": "Validation test"
+}
+
+### 10. Update category
+PUT {{baseUrl}}/categories/1
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "name": "Mobile Devices",
+  "description": "Smartphones, tablets and accessories"
+}
+
+### 11. Update category with existing name (expect 409)
+PUT {{baseUrl}}/categories/1
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "name": "Smartphones",
+  "description": "Duplicate name test"
+}
+
+### 12. Update nonexistent category (expect 404)
+PUT {{baseUrl}}/categories/999999
+Content-Type: application/json
+X-CSRF-TOKEN: {{csrfToken}}
+
+{
+  "name": "Unknown",
+  "description": "Not found test"
+}
+
+### 13. Delete category (soft delete)
+DELETE {{baseUrl}}/categories/1
+X-CSRF-TOKEN: {{csrfToken}}
+
+### 14. Get deleted category (expect 404)
+GET {{baseUrl}}/categories/1
+
+### 15. Logout
+POST {{baseUrl}}/auth/logout
+X-CSRF-TOKEN: {{csrfToken}}
