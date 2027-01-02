@@ -55,6 +55,13 @@ public class SecurityConfig {
                     .requestMatchers(HttpMethod.PUT, "/categories/{id}").hasRole("ADMIN")
                     .requestMatchers(HttpMethod.DELETE, "/categories/{id}").hasRole("ADMIN")
 
+                    .requestMatchers(HttpMethod.GET, "/products").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/categories/{id}/products").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/sellers/{id}/products").permitAll()
+                    .requestMatchers(HttpMethod.GET, "/products/{id}").permitAll()
+
+                    .requestMatchers("/seller/**").hasRole("SELLER")
+
                     .requestMatchers("/admin/**").hasRole("ADMIN")
                     .anyRequest().denyAll();
         });

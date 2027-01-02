@@ -25,18 +25,26 @@ public class SellerProfile {
     @Column(name = "name", nullable = false, length = 50)
     private String name;
 
-    @Column(name = "description", length = Integer.MAX_VALUE)
+    @Column(name = "description")
     private String description;
 
-    @NotNull
+
     @ColumnDefault("true")
     @Column(name = "enabled", nullable = false)
-    private boolean enabled;
+    private boolean enabled = true;
 
     @NotNull
     @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "created_at", nullable = false)
     private OffsetDateTime createdAt;
+
+    @PrePersist
+    public void setUp(){
+        if(createdAt==null) {
+            createdAt = OffsetDateTime.now();
+        }
+    }
+
 
     public Long getId() {
         return id;
@@ -70,7 +78,7 @@ public class SellerProfile {
         this.description = description;
     }
 
-    public boolean getEnabled() {
+    public boolean isEnabled() {
         return enabled;
     }
 

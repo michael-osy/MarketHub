@@ -42,9 +42,40 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse("Category operation failed", error));
     }
 
+    @ExceptionHandler(ProductAlreadyActivatedException.class)
+    public ResponseEntity<ErrorResponse> handleProductAlreadyActivated(ProductAlreadyActivatedException ex){
+        Map<String, List<String>> error = new HashMap<>();
+        error.put("product", List.of(ex.getMessage()));
+        return ResponseEntity.status(HttpStatus.CONFLICT).body(new ErrorResponse("Product restoring failed", error));
+    }
+
     @ExceptionHandler(CategoryNotFoundException.class)
     public ResponseEntity<ErrorResponse> handleCategoryNotFound(CategoryNotFoundException ex){
         return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(ex.getMessage(), Map.of()));
+    }
+
+    @ExceptionHandler(ProductNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleProductNotFound(ProductNotFoundException ex){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(ex.getMessage(), Map.of()));
+    }
+
+    @ExceptionHandler(SellerProfileNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleSellerNotFound(SellerProfileNotFoundException ex){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(ex.getMessage(), Map.of()));
+    }
+
+    @ExceptionHandler(UserNotFoundException.class)
+    public ResponseEntity<ErrorResponse> handleUserNotFound(UserNotFoundException ex){
+        return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                .body(new ErrorResponse(ex.getMessage(), Map.of()));
+    }
+
+    @ExceptionHandler(ProductAccessDeniedException.class)
+    public ResponseEntity<ErrorResponse> handleProductAccessDenied(ProductAccessDeniedException ex){
+        return ResponseEntity.status(HttpStatus.FORBIDDEN)
                 .body(new ErrorResponse(ex.getMessage(), Map.of()));
     }
 }

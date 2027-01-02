@@ -31,7 +31,7 @@ public class Product {
     @Column(name = "name", nullable = false, length = 200)
     private String name;
 
-    @Column(name = "description", length = Integer.MAX_VALUE)
+    @Column(name = "description")
     private String description;
 
     @NotNull
@@ -42,10 +42,9 @@ public class Product {
     @Column(name = "stock", nullable = false)
     private Integer stock;
 
-    @NotNull
     @ColumnDefault("true")
     @Column(name = "enabled", nullable = false)
-    private boolean enabled;
+    private boolean enabled = true;
 
     @NotNull
     @ColumnDefault("CURRENT_TIMESTAMP")
@@ -56,6 +55,16 @@ public class Product {
     @ColumnDefault("CURRENT_TIMESTAMP")
     @Column(name = "updated_at", nullable = false)
     private OffsetDateTime updatedAt;
+
+    @PrePersist
+    public void setUp(){
+        if(createdAt==null) {
+            createdAt = OffsetDateTime.now();
+        }
+        if(updatedAt==null){
+            updatedAt = OffsetDateTime.now();
+        }
+    }
 
     public Long getId() {
         return id;
